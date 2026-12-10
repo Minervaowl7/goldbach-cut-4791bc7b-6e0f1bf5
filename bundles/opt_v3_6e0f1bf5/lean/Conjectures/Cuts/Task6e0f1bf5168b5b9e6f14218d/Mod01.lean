@@ -1,0 +1,17 @@
+import Conjectures.Cuts.Task6e0f1bf5168b5b9e6f14218d.BaseCDModAPI
+import Conjectures.Cuts.Task6e0f1bf5168b5b9e6f14218d.Orb31
+import Conjectures.Cuts.Task6e0f1bf5168b5b9e6f14218d.Orb38
+import Conjectures.Cuts.Task6e0f1bf5168b5b9e6f14218d.Orb39
+import Conjectures.Cuts.Task6e0f1bf5168b5b9e6f14218d.Tables1
+
+namespace Task4791Bundle
+open Task4791Tiers Task4791Bridge Task4791Tables
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem low_9 : LowBandPsiOK 9 :=
+  lowBand_of_direct (tk := 0) (nCells := 633318) (q := 9) (by decide) (by decide) (by decide) (by decide +kernel)
+    [ (dirOrb_0_3_0, pickDirectFn 3 ind_3_0 rowsL2 mapL2),
+      (dirOrb_0_9_0, pickDirectFn 9 ind_9_0 rowsL6 mapL6),
+      (dirOrb_0_9_1, pickDirectFn 9 ind_9_1 rowsL3 mapL3) ]
+    (by decide +kernel) (by decide +kernel)
+end Task4791Bundle
