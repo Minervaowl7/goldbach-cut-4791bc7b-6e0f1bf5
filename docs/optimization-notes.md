@@ -1,6 +1,6 @@
 # `opt_v4` Zero-`CacheVal` Redesign Roadmap
 
-This roadmap captures the concrete next-generation (`opt_v4`) architecture derived from auditing all 30 multi-file verified Cut proofs in [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) against our live `opt_v3` CI v4 telemetry. See [upstream-highscore-dissection.md](./upstream-highscore-dissection.md) for full comparative citations.
+This roadmap captures the concrete next-generation (`opt_v4`) architecture derived from auditing all 30 multi-file verified Cut proofs in [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) against our live `opt_v3` CI v4 telemetry.
 
 ## Target Tasks
 

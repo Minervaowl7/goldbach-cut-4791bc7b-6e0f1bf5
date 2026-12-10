@@ -24,13 +24,13 @@ Both `opt_v3` Goldbach cut bundles (`4791bc7b` and `6e0f1bf5`) are built, locall
 
 1. **Decoupled `BaseCDPrim` (`725.92 MiB`) from `BaseCDMom`, `BaseCDAPI`, `BaseCDRows`, and 46 of 48 `Orb` files.**
    - Threaded `HalfWBound tk` through `orbitQuads_spec`, `mkOrbitDataFromQuads`, `EnvOrbit.sound`, and `DirectOrbit.data`.
-   - Moved `Mod`-only lemmas (`principalModRawOK`, `lowBand_of_env`, `lowBand_of_direct`, and helpers) into the 128th file [BaseCDModAPI.lean](../bundles/opt_v3_4791bc7b/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDModAPI.lean).
+   - Moved `Mod`-only lemmas (`principalModRawOK`, `lowBand_of_env`, `lowBand_of_direct`, and helpers) into the 128th file [BaseCDModAPI.lean](../Task4791bc7b846a11d507c88136/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDModAPI.lean).
    - Updated `Mod01..15.lean` with a single-line import change (`BaseCDAPI` to `BaseCDModAPI`) while keeping all proof bodies byte-for-byte intact.
    - Kept all 61 untouched upstream files (`BaseAna*`, `BaseB*`, `BaseCDBands*`, `BaseCDBias`, `BaseCDEdges`, `BaseCDPipe`, `BaseCDPrim`, `BaseSpecs`, `Tables1`, `Root01..18`, `Div01..10`, entry theorem) byte-for-byte identical to `bundle_4791bc7b_fixed`.
 
 2. **Zero-Spread Mod-4 (`st=1`, `tk=3`) and 7-Slice-Reuse Mod-2 (`st=2`, `tk in {0,1,2}`) Moment Pipeline.**
-   - Implemented `slice4`, `shiftQuad`, `linQuad4/3/2`, `pairQuad4/3`, `combMod4`, `combMod2`, `momentPipeModWith`, and `computeBiasModWith` in [BaseCDMom.lean](../bundles/opt_v3_4791bc7b/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDMom.lean).
-   - Proved lane-wise exact equivalence with the 128-bit `momentPipeFastV2With` pipeline in [BaseCDAPI.lean](../bundles/opt_v3_4791bc7b/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDAPI.lean) (`tk=3`) and [BaseCDRows.lean](../bundles/opt_v3_4791bc7b/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDRows.lean) (`tk < 3`, plus strided `cWbsMod0..3`, `orbitRowModOKF_sound`, and all Mod `EnvOrbit` constructors including `Rows` variants).
+   - Implemented `slice4`, `shiftQuad`, `linQuad4/3/2`, `pairQuad4/3`, `combMod4`, `combMod2`, `momentPipeModWith`, and `computeBiasModWith` in [BaseCDMom.lean](../Task4791bc7b846a11d507c88136/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDMom.lean).
+   - Proved lane-wise exact equivalence with the 128-bit `momentPipeFastV2With` pipeline in [BaseCDAPI.lean](../Task4791bc7b846a11d507c88136/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDAPI.lean) (`tk=3`) and [BaseCDRows.lean](../Task4791bc7b846a11d507c88136/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDRows.lean) (`tk < 3`, plus strided `cWbsMod0..3`, `orbitRowModOKF_sound`, and all Mod `EnvOrbit` constructors including `Rows` variants).
    - Measured real in-bundle kernel throughput per coordinate via `-Dprofiler=true`.
      - `tk=3` Mod-4 ran at `1.28 - 1.45 s/coord` (`18` coords of `Orb01` in `23.4 s`).
      - `tk=2` Mod-2 ran at `1.75 - 1.85 s/coord` (`8` coords of `Orb11` in `14.35 s`).
@@ -92,11 +92,11 @@ Root cause explained from profiler traces. Within a single `decide +kernel`, Lea
 
 ### Bundle Artifacts and SHA-256
 
-- `4791bc7b` bundle directory [bundles/opt_v3_4791bc7b](../bundles/opt_v3_4791bc7b)
+- `4791bc7b` bundle directory [Task4791bc7b846a11d507c88136](../Task4791bc7b846a11d507c88136)
   - `file_count = 128`, `uncompressed_bytes = 3,298,019`, `gbdl_v2_gzip_bytes = 603,303`
   - `source_sha256 = 5b03303b8fc98d68467ede254ab451133755b939c00283ad9fdd572be6e14e09`
   - `preflight = PASS`, `statement_matched = true`, `guard_fails = 0`
-- `6e0f1bf5` bundle directory [bundles/opt_v3_6e0f1bf5](../bundles/opt_v3_6e0f1bf5)
+- `6e0f1bf5` bundle directory [Task6e0f1bf5168b5b9e6f14218d](../Task6e0f1bf5168b5b9e6f14218d)
   - `file_count = 128`, `uncompressed_bytes = 3,299,688`, `gbdl_v2_gzip_bytes = 603,742`
   - `source_sha256 = 8e514487f39ec0a90b51d8f9a244e5bec0b66e01a9644cf1975585523ee30584`
   - `preflight = PASS`, `statement_matched = true`, `guard_fails = 0`
@@ -112,7 +112,7 @@ Root cause explained from profiler traces. Within a single `decide +kernel`, Lea
 - **`leck` replay projection.** Summing `-Dprofiler=true` `type checking` core-seconds gives `6,598 s` (`110.0 core-min`) across all 48 Orbs and `~184.4 core-min` across all 128 modules on Windows (`~120 min` single-lane Linux, `~30 min` 4-lane `leck`), leaving `>= 60 min` margin even single-lane and `~150 min` margin at 4 lanes under the 180-minute cap.
 - **Caveats.**
   1. `Orb05` and `Orb06` (`tk=2, d=12, cs=[12]`) peak at `33.02 GiB` Windows commit (`16.17 GiB` working set), and `Orb03`/`Orb04` (`tk=1, d=8, ROWS`) peak at `30.46 GiB` commit (`19.08 GiB` working set). All other 44 Orbs stay at or below `29.4 GiB` commit (`<= 18.2 GiB` working set).
-  2. [BaseCDRows.lean](../bundles/opt_v3_4791bc7b/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDRows.lean) (`129,958 B`) sits `1,114 B` below the `131,072 B` per-file cap; both `4791bc7b` and `6e0f1bf5` identifiers have identical length (28 chars), so both bundles have identical byte size `129,958 B`.
+  2. [BaseCDRows.lean](../Task4791bc7b846a11d507c88136/lean/Conjectures/Cuts/Task4791bc7b846a11d507c88136/BaseCDRows.lean) (`129,958 B`) sits `1,114 B` below the `131,072 B` per-file cap; both `4791bc7b` and `6e0f1bf5` identifiers have identical length (28 chars), so both bundles have identical byte size `129,958 B`.
   3. Only 14 representative Orbs plus `Mod01` and all 4 modified/added Base modules were compiled locally; the remaining 34 Orbs and `Mod02..15` were validated via `validate_bundle`, `lean_guard`, exact pattern coverage in `smoke_patterns_v3.lean`, and `--dry-run`.
   4. `Root06` (`482 s` local, `~265 s` CI4) now depends on v3 `BaseCDRows`; `BaseCDMom -> BaseCDAPI -> BaseCDRows -> Root06 -> Div03 -> Orb03` finishes at roughly `t = 13 min` on `4j1t`, far off the `~62 min` build critical path.
 
