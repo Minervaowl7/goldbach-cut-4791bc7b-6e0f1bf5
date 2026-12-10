@@ -25,6 +25,7 @@ $$\left|\sum_{\substack{n \le x \\ n \equiv a \pmod q}} \Lambda(n) - \frac{x}{\v
 
 - Entry theorem: [Task6e0f1bf5168b5b9e6f14218d.lean](Task6e0f1bf5168b5b9e6f14218d/lean/Conjectures/Cuts/Task6e0f1bf5168b5b9e6f14218d.lean)
 - Full 128-file proof tree: [Task6e0f1bf5168b5b9e6f14218d/](Task6e0f1bf5168b5b9e6f14218d/)
+- [ψ 分段筛、根投影压缩与轨道分块](docs/psi-rank-wheel.md) 提供生成命令、分项耗时和内存测量。
 
 ---
 
