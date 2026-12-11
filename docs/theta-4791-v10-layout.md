@@ -2,7 +2,7 @@
 
 **Summary (English).** Starting from this repository's `opt_v3` θ bundle, we changed only the file layout and the split of cached declarations; no mathematics was changed. With that, the bundle passed Goldbach CI v4: `job_a3c4fb0ed3239ff70df8d882` was accepted on 2026-12-11 and merged as [goldbach-proofs#9953](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/9953) (commit `0c86382`). The maximum per-module compile peak fell from 79.1 GiB (our v8) to 33.9 GiB. That moved the Leck replay from 1 lane to 4 lanes, and replay took 4,633 s. The scripts are in [`scripts/theta_4791_v10/`](../scripts/theta_4791_v10/).
 
-作者：grass2333（与 Claude Code 协作）。所有 Lean 文件的数学内容都来自 Minervaowl7 的 `opt_v3`（MIT），每个文件头保留了原署名。
+作者：grass2333（与 Claude Code 协作）。所有 Lean 文件的数学内容都来自 Minervaowl7 的 `opt_v3`（MIT），入口文件 `Task4791bc7b846a11d507c88136.lean` 和 `Orb12.lean` 带有完整的 MIT 版权声明，另有 72 个文件带一行来源注释。
 
 ## 1. 结果
 
