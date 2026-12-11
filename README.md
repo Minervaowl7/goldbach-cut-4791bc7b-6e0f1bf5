@@ -38,6 +38,7 @@ $$\left|\sum_{\substack{n \le x \\ n \equiv a \pmod q}} \Lambda(n) - \frac{x}{\v
 | [docs/verification-and-perf.md](docs/verification-and-perf.md) | Local Lean 4.36.0 profiling (`-j1 --tstack=131072 -Dprofiler=true`), axiom audit, and `pure_blocks` vs `CacheVal` memory ablation. |
 | [docs/ci-v4-telemetry.md](docs/ci-v4-telemetry.md) | Live Goldbach CI v4 per-module build timings, peak RAM/zram, `.olean` sizes, and `OOM-BACKOFF` records (`106/128` on `4791bc7b`, `107/128` on `6e0f1bf5`). |
 | [docs/optimization-notes.md](docs/optimization-notes.md) | Concrete next steps to bring both proofs well under the 180-minute CI cap (`6e0f1bf5` upstream import reuse for 12/26 moduli + zero-`CacheVal` redesign for both). |
+| [docs/theta-4791-v10-layout.md](docs/theta-4791-v10-layout.md), [scripts/theta_4791_v10/](scripts/theta_4791_v10/) | Layout-only rework of the `4791bc7b` `opt_v3` bundle that passed Goldbach CI v4 (accepted 2026-12-11, merged in `goldbach-proofs` #9953): max module peak 79.1 → 33.9 GiB, Leck replay `-j1` → `-j4` (4,633 s). Scripts, measurements and lessons. |
 
 ---
 
